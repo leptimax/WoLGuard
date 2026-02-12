@@ -1,0 +1,17 @@
+services:
+  wol_server:
+    restart: unless-stopped
+    container_name: wol_server
+    network_mode: "host"
+    image: wol_server
+    build:
+      context: ../
+      dockerfile: ./deployment/docker/Dockerfile
+    entrypoint: bash -c 'tail -f /dev/null'
+    volumes:
+      - ../src/wol_project:/usr/app/build-sources
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      WOL_MAC_ADDRESS: ${WOL_MAC_ADDRESS}
+      WOL_USERNAME: ${WOL_USERNAME}
+      WOL_PASSWORD: ${WOL_PASSWORD}

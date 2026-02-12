@@ -1,0 +1,49 @@
+repos:
+  - repo: local
+    hooks:
+      - name: isort
+        id: isort
+        entry: isort ./src
+        language: python
+        types: [python]
+      # - id: mypy
+      #   name: mypy
+      #   entry: mypy
+      #   language: python
+      #   types: [python]
+      - id: black
+        args:
+          - --line-length=88
+        name: black
+        entry: black
+        language: python
+        types: [python]
+      - name: flake8
+        id: flake8
+        entry: flake8 ./src
+        language: python
+        exclude: ^(.*site-packages|.*dist).*$
+        types: [python]
+      - name: docformatter
+        id: docformatter
+        entry: docformatter -ri ./src
+        language: python
+        types: [python]
+      - name: bandit
+        id: bandit
+        args: ["-ll", "-c", ".banditrc"]
+        entry: bandit
+        language: python
+        types: [python]
+      # - name: darglint
+      #   id: darglint
+      #   exclude: ^(.*site-packages|.*dist|.*build|.*\.gradle|.*__pycache__|.*egg-info|.*\.hprof).*$
+      #   entry: darglint .
+      #   language: python
+      #   types: [python]
+      - name: pylint
+        id: pylint
+        entry: bash -c 'source ../../02_virtual_environment/dmmb/bin/activate && pylint src'
+        args: ["--rcfile=.pylintrc"]
+        language: python
+        types: [python]

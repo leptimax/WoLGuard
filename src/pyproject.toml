@@ -1,0 +1,12 @@
+
+[project]
+	requires-python = ">=3.8"
+	name = "WOL Project"
+	version = "0.0.1"
+	dependencies = [
+        "Django==4.2",
+        "wakeonlan==3.1.0"
+    ]
+
+	[project.scripts]
+		main = "src.main:main"
